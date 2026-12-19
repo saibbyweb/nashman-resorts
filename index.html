@@ -55,7 +55,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stro
 @keyframes fade{to{opacity:1}}
 
 /* cursor */
-.cur,.cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;transform:translate(-50%,-50%)}
+.cur,.cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}body.mv .cur,body.mv .cur-r{opacity:1}
 .cur{width:6px;height:6px;background:var(--ink)}
 .cur-r{width:34px;height:34px;border:1px solid rgba(43,38,34,.45);transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s}
 .cur-r.big{width:70px;height:70px;background:rgba(138,100,64,.12);border-color:transparent}
@@ -65,7 +65,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stro
 
 /* frame */
 .frame{margin:22px;border-radius:34px;overflow:hidden;position:relative;background:var(--cream);box-shadow:0 40px 80px -40px rgba(50,30,10,.5)}
-.hero{position:relative;height:calc(100vh - 44px);min-height:720px;overflow:hidden}
+.hero{position:relative;height:max(calc(100vh - 44px),900px);overflow:hidden}
 .slides{position:absolute;inset:0}
 .slides img{position:absolute;inset:-3%;width:106%;height:106%;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear}
 .slides img.on{opacity:1;transform:scale(1.02)}
@@ -89,14 +89,14 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stro
 .ibtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:.4s var(--ease)}
 .ibtn:hover{transform:scale(1.06)}
 
-.rail{position:absolute;z-index:9;left:30px;top:50%;transform:translateY(-52%);border-radius:40px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.rail{position:absolute;z-index:9;left:30px;top:150px;border-radius:40px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .rail a{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:.45s var(--ease);color:var(--ink-2)}
 .rail a:hover{background:rgba(255,255,255,.7)}
 .rail a.act{background:var(--ink-2);color:#f6efe6}
 .rail a span{position:absolute;left:58px;white-space:nowrap;font-size:12px;letter-spacing:.08em;background:var(--ink-2);color:#f6efe6;padding:6px 12px;border-radius:999px;opacity:0;transform:translateX(-8px);pointer-events:none;transition:.35s var(--ease)}
 .rail a:hover span{opacity:1;transform:none}
 
-.hcopy{position:absolute;z-index:8;left:140px;top:23%;max-width:620px}
+.hcopy{position:absolute;z-index:8;left:140px;top:150px;max-width:620px}
 .hcopy .meta{display:flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
 .hcopy .meta i{width:6px;height:6px;border-radius:50%;background:#6c9a6a;box-shadow:0 0 0 4px rgba(108,154,106,.18);animation:pulse 2.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(108,154,106,0)}}
@@ -693,7 +693,7 @@ if(fine){
   $$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
   /* cursor */
   const c1=$('.cur'),c2=$('.cur-r');let mx=0,my=0,rx=0,ry=0;
-  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx-3}px,${my-3}px)`});
+  addEventListener("mousemove",e=>{document.body.classList.add("mv");mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx-3}px,${my-3}px)`});
   (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;c2.style.left=rx+'px';c2.style.top=ry+'px';requestAnimationFrame(loop)})();
   c1.style.left=c1.style.top='0';c1.style.transform='translate(-50%,-50%)';
   $$('a,button,.gal a,input,select,textarea').forEach(el=>{el.addEventListener('mouseenter',()=>c2.classList.add('big'));el.addEventListener('mouseleave',()=>c2.classList.remove('big'))});
